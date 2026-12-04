@@ -1,8 +1,92 @@
 ---
 import Layout from "../layouts/Layout.astro";
+
+const pricingSchema = [
+    {
+        "@type": "WebPage",
+        "@id": "https://birdly.lol/pricing#webpage",
+        url: "https://birdly.lol/pricing",
+        name: "Photography & Video Pricing in Helsinki | From €100",
+        description:
+            "Transparent flat-rate photography & video pricing in Helsinki: Basic €100 (25 edited photos), Standard €200 (40 photos + promo video), or custom ~€50/hr.",
+        isPartOf: { "@id": "https://birdly.lol/#website" },
+        inLanguage: ["en", "fi"],
+    },
+    {
+        "@type": "Service",
+        "@id": "https://birdly.lol/pricing#service",
+        name: "Birdly Photography & Videography Packages",
+        serviceType: [
+            "Photography",
+            "Event Photography",
+            "Portrait Photography",
+            "Promotional Videography",
+            "Social Media Content",
+        ],
+        provider: { "@id": "https://birdly.lol/#organization" },
+        areaServed: [
+            { "@type": "City", name: "Helsinki" },
+            { "@type": "City", name: "Espoo" },
+            { "@type": "City", name: "Vantaa" },
+            { "@type": "AdministrativeArea", name: "Uusimaa" },
+            { "@type": "Country", name: "Finland" },
+        ],
+        hasOfferCatalog: {
+            "@type": "OfferCatalog",
+            name: "Photography & Video Packages",
+            itemListElement: [
+                {
+                    "@type": "Offer",
+                    name: "Basic Photography Package",
+                    description:
+                        "Flat-rate package including 25 fully edited pictures and customizable capture and aspect-ratio requests (Instagram square, vertical, horizontal).",
+                    price: "100.00",
+                    priceCurrency: "EUR",
+                    availability: "https://schema.org/InStock",
+                    url: "https://birdly.lol/pricing",
+                },
+                {
+                    "@type": "Offer",
+                    name: "Standard Photography + Video Package",
+                    description:
+                        "Best-value flat-rate package including 40 fully edited pictures plus 1 promotional video (short-form, short ad, promotional video, or YouTube ad) and customizable requests.",
+                    price: "200.00",
+                    priceCurrency: "EUR",
+                    availability: "https://schema.org/InStock",
+                    url: "https://birdly.lol/pricing",
+                },
+                {
+                    "@type": "Offer",
+                    name: "Custom Photography & Videography",
+                    description:
+                        "Custom hourly photography and videography with custom offers and discounts.",
+                    priceSpecification: {
+                        "@type": "UnitPriceSpecification",
+                        price: "50.00",
+                        priceCurrency: "EUR",
+                        unitCode: "HUR",
+                    },
+                    availability: "https://schema.org/InStock",
+                    url: "https://birdly.lol/contact",
+                },
+            ],
+        },
+    },
+    {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: "https://birdly.lol/" },
+            { "@type": "ListItem", position: 2, name: "Pricing", item: "https://birdly.lol/pricing" },
+        ],
+    },
+];
 ---
 
-<Layout title="Pricing | Birdly">
+<Layout
+    title="Photography & Video Pricing in Helsinki | From €100"
+    description="Transparent flat-rate photography & video pricing in Helsinki: Basic €100 (25 edited photos), Standard €200 (40 photos + promo video), or custom ~€50/hr."
+    schema={pricingSchema}
+>
     <section class="section">
         <div class="container">
             <span class="section-label">03 — Investment</span>

@@ -1,4 +1,8 @@
-<nav class="nav">
+---
+const pathname = Astro.url.pathname.replace(/\/+$/, "") || "/";
+---
+
+<nav class="nav" aria-label="Primary">
   <div class="nav-bg" aria-hidden="true">
     <span></span><span></span><span></span>
     <span></span><span></span><span></span>
@@ -9,8 +13,8 @@
   </div>
 
   <div class="container bar">
-    <a class="brand" href="/">
-      <img src="/favicon.png" alt="Birdly logo" class="brand-logo" />
+    <a class="brand" href="/" aria-current={pathname === "/" ? "page" : undefined}>
+      <img src="/favicon.png" alt="Birdly logo" class="brand-logo" width="20" height="20" decoding="async" />
       <span class="brand-line"></span>
       Birdly
     </a>
@@ -24,9 +28,9 @@
 
       <div class="links">
         <a href="/#showcase">Showcase</a>
-        <a href="/client-galleries">All Pictures</a>
-        <a href="/pricing">Pricing</a>
-        <a href="/contact" class="book-a-time">Contact</a>
+        <a href="/client-galleries" aria-current={pathname === "/client-galleries" ? "page" : undefined}>All Pictures</a>
+        <a href="/pricing" aria-current={pathname === "/pricing" ? "page" : undefined}>Pricing</a>
+        <a href="/contact" class="book-a-time" aria-current={pathname === "/contact" ? "page" : undefined}>Contact</a>
       </div>
     </div>
   </div>

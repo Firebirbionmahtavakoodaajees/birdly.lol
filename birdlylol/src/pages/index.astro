@@ -1,4 +1,5 @@
 ---
+import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
 import heroImage from "../assets/hero.jpg";
 
@@ -6,21 +7,90 @@ import Gallery from "../components/Gallery.astro";
 const showcase = Object.values(
 	import.meta.glob<{ default: ImageMetadata }>("../assets/showcase/*.{jpg,jpeg,png,webp}", { eager: true })
 );
+
+const homeSchema = [
+	{
+		"@type": "WebPage",
+		"@id": "https://birdly.lol/#webpage",
+		url: "https://birdly.lol/",
+		name: "Helsinki Photographer & Videographer | Birdly €100+",
+		description:
+			"Affordable photographer & videographer in Helsinki, Espoo & Vantaa. Flat-rate packages from €100 with edited photos + promo video. Reply in under 24h.",
+		isPartOf: { "@id": "https://birdly.lol/#website" },
+		about: { "@id": "https://birdly.lol/#organization" },
+		primaryImageOfPage: {
+			"@type": "ImageObject",
+			url: "https://birdly.lol/og-image.jpg",
+			width: 1200,
+			height: 630,
+		},
+		image: {
+			"@type": "ImageObject",
+			url: "https://birdly.lol/og-image.jpg",
+			width: 1200,
+			height: 630,
+		},
+		inLanguage: ["en", "fi"],
+	},
+	{
+		"@type": "Service",
+		"@id": "https://birdly.lol/#service",
+		name: "Budget Photography & Videography in Helsinki, Espoo & Vantaa",
+		serviceType: [
+			"Photography",
+			"Event Photography",
+			"Portrait Photography",
+			"Concert Photography",
+			"Promotional Videography",
+			"Social Media Content",
+		],
+		provider: { "@id": "https://birdly.lol/#organization" },
+		areaServed: [
+			{ "@type": "City", name: "Helsinki" },
+			{ "@type": "City", name: "Espoo" },
+			{ "@type": "City", name: "Vantaa" },
+			{ "@type": "AdministrativeArea", name: "Uusimaa" },
+			{ "@type": "Country", name: "Finland" },
+		],
+		offers: {
+			"@type": "AggregateOffer",
+			lowPrice: "100",
+			highPrice: "200",
+			priceCurrency: "EUR",
+			offerCount: 3,
+			url: "https://birdly.lol/pricing",
+		},
+	},
+];
 ---
 
 
-<Layout title="Birdly">
+<Layout
+	title="Helsinki Photographer & Videographer | Birdly €100+"
+	description="Affordable photographer & videographer in Helsinki, Espoo & Vantaa. Flat-rate packages from €100 with edited photos + promo video. Reply in under 24h."
+	schema={homeSchema}
+>
 	<section class="hero">
 		<div class="hero-box">
-			<img src={heroImage.src} alt="Birdly photography" class="hero-image" />
+			<Image
+				src={heroImage}
+				alt="Birdly event, portrait & promotional photography and videography in Helsinki, Finland"
+				class="hero-image"
+				width={1920}
+				widths={[640, 1280, 1920, 2560]}
+				sizes="100vw"
+				loading="eager"
+				fetchpriority="high"
+				decoding="async"
+			/>
 			<div class="hero-content">
-				<img src="/favicon.png" alt="Birdly" class="hero-logo" />
+				<img src="/favicon.png" alt="Birdly" class="hero-logo" width="80" height="80" decoding="async" />
 				<span class="hero-label">Helsinki · Photography</span>
 				<h1 class="hero-title">Birdly</h1>
 			</div>
 			<a href="#showcase" class="scroll-cue" aria-label="Scroll to showcase">
   				<span class="cue-circle">
-    				<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    				<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       					<line x1="12" y1="5" x2="12" y2="19"></line>
       					<polyline points="5 12 12 19 19 12"></polyline>
     				</svg>
@@ -34,26 +104,26 @@ const showcase = Object.values(
 		<p class="intro-main">Quality • Value, from only <span class="price-badge"> 100€ </span>!</p>
 	</section>
 
-	<div class="divider">
+	<div class="divider" aria-hidden="true">
 		<span></span><span></span><span></span><span></span><span></span>
 	</div>
 
 	<section class="section">
 		<div class="container">
 			<span class="section-label">01 — Featured Work</span>
-			<h1>Showcase</h1>
+			<h2 class="section-title">Showcase</h2>
 			<h3>Pictures from our recent photoshoot!</h3>
 
 			<Gallery images={showcase} />
 		</div>
 	</section>
 
-	<div class="divider">
+	<div class="divider" aria-hidden="true">
 		<span></span><span></span><span></span><span></span><span></span>
 	</div>
 
 	<section class="all-photos">
-		<a href="/photos" class="all-photos-link">View all photos</a>
+		<a href="/client-galleries" class="all-photos-link">View all photos</a>
 	</section>
 
 </Layout>

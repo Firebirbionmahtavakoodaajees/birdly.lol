@@ -1,0 +1,22 @@
+{
+  "name": "Birdly — Budget Photography & Videography in Helsinki",
+  "short_name": "Birdly",
+  "description": "Budget-friendly, high-quality photography and promotional video services in Helsinki, Finland — packages from 100€.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#b7a6ff",
+  "icons": [
+    {
+      "src": "/favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
