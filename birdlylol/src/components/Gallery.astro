@@ -1,19 +1,37 @@
 ---
-import { Image } from "astro:assets";
+import { Image, getImage } from "astro:assets";
 const { images } = Astro.props as { images: { default: ImageMetadata }[] };
+
+const items = await Promise.all(
+    images.map(async ({ default: img }) => ({
+        img,
+        full: await getImage({ src: img, width: Math.min(img.width, 2400), format: "webp" }),
+    }))
+);
 ---
 
 <div class="gallery">
-    {images.map(({ default: img }) => (
+    {items.map(({ img, full }, i) => {
+        const isWide = img.width / img.height > 2;
+        const isTall = !isWide && img.height > img.width;
+        return (
             <a
-                    href={img.src}
-                    data-pswp-width={img.width}
-                    data-pswp-height={img.height}
-                    class={img.width / img.height > 2 ? "wide" : img.height > img.width ? "tall" : ""}
+                    href={full.src}
+                    data-pswp-width={full.attributes.width ?? img.width}
+                    data-pswp-height={full.attributes.height ?? img.height}
+                    aria-label={`View Birdly showcase photo ${i + 1} in full size`}
+                    class={isWide ? "wide" : isTall ? "tall" : ""}
             >
-                <Image src={img} alt="Birdly photoshoot" widths={[600, 1200]} />
+                <Image
+                    src={img}
+					alt={`Birdly photography showcase — event, portrait, concert & promotional photos in Helsinki, Finland (photo ${i + 1})`}
+                    width={1200}
+                    widths={[600, 1200]}
+                    sizes={isWide ? "(max-width: 1132px) 100vw, 1100px" : "(max-width: 900px) 100vw, 544px"}
+                />
             </a>
-    ))}
+        );
+    })}
 </div>
 
 <style>

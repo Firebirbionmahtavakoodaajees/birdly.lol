@@ -1,8 +1,34 @@
 ---
 import Layout from "../layouts/Layout.astro";
+
+const contactSchema = [
+    {
+        "@type": "ContactPage",
+        "@id": "https://birdly.lol/contact#webpage",
+        url: "https://birdly.lol/contact",
+        name: "Contact & Book a Photographer in Helsinki | Birdly 24h",
+        description:
+            "Book Birdly — budget photographer & videographer in Helsinki, Espoo & Vantaa. Contact by email, phone, WhatsApp or Instagram; we reply within 24 hours.",
+        isPartOf: { "@id": "https://birdly.lol/#website" },
+        mainEntity: { "@id": "https://birdly.lol/#organization" },
+        availableLanguage: ["en", "fi"],
+        inLanguage: ["en", "fi"],
+    },
+    {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: "https://birdly.lol/" },
+            { "@type": "ListItem", position: 2, name: "Contact", item: "https://birdly.lol/contact" },
+        ],
+    },
+];
 ---
 
-<Layout title="Contact | Birdly">
+<Layout
+    title="Contact & Book a Photographer in Helsinki | Birdly 24h"
+    description="Book Birdly — budget photographer & videographer in Helsinki, Espoo & Vantaa. Contact by email, phone, WhatsApp or Instagram; we reply within 24 hours."
+    schema={contactSchema}
+>
     <section class="section">
         <div class="container">
             <span class="section-label">04 — Say Hello</span>
@@ -12,7 +38,7 @@ import Layout from "../layouts/Layout.astro";
                 Meet the first ever actually budget but good quality photography service!
             </p>
 
-            <h3>We'll get back to you in under <span style="background: var(--lavender);">24hrs</span>!</h3>
+            <h2 class="reply-time">We'll get back to you in under <span style="background: var(--lavender);">24hrs</span>!</h2>
 
             <ul class="list">
                 <li><strong>Email:</strong> contacts@birdly.lol</li>
@@ -30,5 +56,11 @@ import Layout from "../layouts/Layout.astro";
         margin: 0;
         line-height: 1.7;
         font-size: 1.1rem;
+    }
+
+    .reply-time {
+        font-size: 1.17em;
+        margin: 1em 0;
+        font-weight: 700;
     }
 </style>

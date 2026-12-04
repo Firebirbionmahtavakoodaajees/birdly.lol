@@ -1,0 +1,211 @@
+---
+import { SEO } from "astro-seo";
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  imageAlt?: string;
+  noindex?: boolean;
+  schema?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title = "Helsinki Photographer & Videographer | Birdly €100+",
+  description = "Affordable photographer & videographer in Helsinki, Espoo & Vantaa. Flat-rate packages from €100 with edited photos + promo video. Reply in under 24h.",
+  image = "/og-image.jpg",
+  imageAlt = "Birdly — Budget photography and videography in Helsinki, Finland",
+  noindex = false,
+  schema = [],
+} = Astro.props;
+
+const siteUrl = Astro.site?.origin ?? "https://birdly.lol";
+const cleanPath =
+  Astro.url.pathname !== "/" ? Astro.url.pathname.replace(/\/+$/, "") : "/";
+const canonicalUrl = `${siteUrl}${cleanPath}`;
+const ogImageUrl = new URL(image, siteUrl).href;
+
+const extraSchema = Array.isArray(schema) ? schema : [schema];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": `${siteUrl}/#organization`,
+      name: "Birdly",
+      alternateName: [
+        "Birdly Photography",
+        "Birdly Helsinki",
+        "Grounded Pictures by Birdly",
+        "Birdly Photos",
+      ],
+      slogan: "Grounded Pictures by Birdly!",
+      description:
+        "Budget-friendly event, portrait, concert, and promotional photography and videography service in Helsinki, Espoo & Vantaa, Finland — flat-rate packages from €100.",
+      url: `${siteUrl}/`,
+      logo: {
+        "@type": "ImageObject",
+        url: `${siteUrl}/favicon.png`,
+        width: 1200,
+        height: 1200,
+      },
+      image: `${siteUrl}/og-image.jpg`,
+      email: "contacts@birdly.lol",
+      telephone: "+358451846625",
+      knowsLanguage: ["en", "fi"],
+      contactPoint: [
+        {
+          "@type": "ContactPoint",
+          telephone: "+358451846625",
+          email: "contacts@birdly.lol",
+          contactType: "customer service",
+          areaServed: ["FI", "Helsinki", "Espoo", "Vantaa"],
+          availableLanguage: ["en", "fi"],
+          hoursAvailable: "Mo-Su 00:00-23:59",
+          responseTime: "under 24 hours",
+        },
+        {
+          "@type": "ContactPoint",
+          telephone: "+358409377230",
+          contactType: "customer service",
+          areaServed: ["FI", "Helsinki", "Espoo", "Vantaa"],
+          availableLanguage: ["en", "fi"],
+          responseTime: "under 24 hours",
+        },
+      ],
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Helsinki",
+        addressRegion: "Uusimaa",
+        postalCode: "00100",
+        addressCountry: "FI",
+      },
+      geo: {
+        "@type": "GeoCoordinates",
+        latitude: 60.1699,
+        longitude: 24.9384,
+      },
+      areaServed: [
+        { "@type": "City", name: "Helsinki" },
+        { "@type": "City", name: "Espoo" },
+        { "@type": "City", name: "Vantaa" },
+        { "@type": "AdministrativeArea", name: "Uusimaa" },
+        { "@type": "Country", name: "Finland" },
+      ],
+      priceRange: "€€",
+      currenciesAccepted: "EUR",
+      sameAs: ["https://www.instagram.com/ruikkutuikku/"],
+      makesOffer: {
+        "@type": "AggregateOffer",
+        lowPrice: "100",
+        highPrice: "200",
+        priceCurrency: "EUR",
+        offerCount: 3,
+        url: `${siteUrl}/pricing`,
+      },
+      knowsAbout: [
+        "Photography",
+        "Event Photography",
+        "Concert Photography",
+        "Portrait Photography",
+        "Wedding Photography",
+        "School Dance Photography",
+        "Festival Photography",
+        "Car Meet Photography",
+        "Celebration Photography",
+        "Promotional Videography",
+        "Social Media Content",
+        "Short-Form Video",
+        "Helsinki",
+        "Espoo",
+        "Vantaa",
+        "Uusimaa",
+        "Finland",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      url: `${siteUrl}/`,
+      name: "Birdly",
+      alternateName: "Birdly Photography Helsinki",
+      description: "Budget photography and videography in Helsinki, Espoo & Vantaa, Finland — flat-rate packages from €100 with edited photos and promo video.",
+      publisher: { "@id": `${siteUrl}/#organization` },
+      inLanguage: ["en", "fi"],
+    },
+    ...extraSchema,
+  ],
+};
+---
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&display=swap"
+/>
+
+<SEO
+  title={title}
+  description={description}
+  canonical={canonicalUrl}
+  noindex={noindex}
+  nofollow={noindex}
+  robotsExtras="max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+  languageAlternates={[
+    { hrefLang: "en", href: canonicalUrl },
+    { hrefLang: "x-default", href: canonicalUrl },
+  ]}
+  openGraph={{
+    basic: {
+      title,
+      type: "website",
+      image: ogImageUrl,
+      url: canonicalUrl,
+    },
+    optional: {
+      description,
+      siteName: "Birdly",
+      locale: "en_FI",
+    },
+    image: {
+      url: ogImageUrl,
+      secureUrl: ogImageUrl,
+      type: "image/jpeg",
+      width: 1200,
+      height: 630,
+      alt: imageAlt,
+    },
+  }}
+  twitter={{
+    card: "summary_large_image",
+    title,
+    description,
+    image: ogImageUrl,
+    imageAlt,
+  }}
+  extend={{
+    link: [
+      { rel: "icon", href: "/favicon.ico", sizes: "32x32" },
+      { rel: "icon", type: "image/png", sizes: "48x48", href: "/favicon-48x48.png" },
+      { rel: "icon", type: "image/png", sizes: "96x96", href: "/favicon-96x96.png" },
+      { rel: "icon", type: "image/png", sizes: "192x192", href: "/favicon-192x192.png" },
+      { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
+      { rel: "manifest", href: "/site.webmanifest" },
+      { rel: "sitemap", href: "/sitemap-index.xml" },
+    ],
+    meta: [
+      { name: "theme-color", content: "#b7a6ff" },
+      { name: "author", content: "Birdly" },
+      { name: "geo.region", content: "FI-18" },
+      { name: "geo.placename", content: "Helsinki" },
+      { name: "geo.position", content: "60.1699;24.9384" },
+      { name: "ICBM", content: "60.1699, 24.9384" },
+    ],
+  }}
+/>
+
+<script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

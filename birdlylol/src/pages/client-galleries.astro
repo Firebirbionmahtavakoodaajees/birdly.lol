@@ -1,4 +1,5 @@
 ---
+import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
 
 import lapland from "../assets/clients/lapland.jpg";
@@ -10,37 +11,111 @@ import celebration from "../assets/clients/celebration.jpg";
 import koskela from "../assets/clients/koskela.jpg";
 import nsc from "../assets/clients/NSC.jpg";
 import harppi from "../assets/clients/harppi.jpg";
-import ti from "../assets/clients/ti.jpg"
-import highup from "../assets/clients/highup.jpg"
+import ti from "../assets/clients/ti.jpg";
+import highup from "../assets/clients/highup.jpg";
 
 // Edit client names and links here.
 const galleries = [
-    { name: "Lapland 2025", url: "https://birdly.pixieset.com/lappiandnorway2025/", image: lapland },
-    { name: "Christmas Concert", url: "https://birdly.pixieset.com/maykvappu2025ruikkutuikku/", image: concert },
-    { name: "Wanhat 2026", url: "https://birdly.pixieset.com/wanhattanssit/", image: wanhat },
-    { name: "Carmeet", url: "https://birdly.pixieset.com/vantaacruising2024/", image: carmeet },
-    { name: "9 Dances", url: "https://birdly31.pixieset.com/ysitanssit2026/", image: dances },
-    { name: "Celebration", url: "https://birdly31.pixieset.com/mayk30vjuhla/", image: celebration },
-    { name: "Koskelan Kyläjuhlat", url: "https://birdly3.pixieset.com/koskelankylajuhlat2026/", image: koskela },
-    { name: "NSC2026", url: "https://birdly3.pixieset.com/nordicsimracingchampionship2026/", image: nsc },
-    { name: "HARPPI2026", url: "https://birdly3.pixieset.com/harppifestarit2026/", image: harppi },
-    { name: "Tero & Inka", url: "https://birdly3.pixieset.com/teroandinkahighup2026/", image: ti },
-    { name: "High Up 2026", url: "https://birdly3.pixieset.com/highup2026/", image: highup },
+    { name: "Lapland 2025", url: "https://birdly.pixieset.com/lappiandnorway2025/", image: lapland, alt: "Lapland 2025 travel & landscape photography in Finland — Birdly" },
+    { name: "Christmas Concert", url: "https://birdly.pixieset.com/maykvappu2025ruikkutuikku/", image: concert, alt: "Christmas concert photography in Helsinki — live music event by Birdly" },
+    { name: "Wanhat 2026", url: "https://birdly.pixieset.com/wanhattanssit/", image: wanhat, alt: "Wanhat 2026 school dance (wanhojen tanssit) photography in Helsinki — Birdly" },
+    { name: "Carmeet", url: "https://birdly.pixieset.com/vantaacruising2024/", image: carmeet, alt: "Vantaa Cruising car meet photography 2024 — automotive event by Birdly" },
+    { name: "9 Dances", url: "https://birdly31.pixieset.com/ysitanssit2026/", image: dances, alt: "9 Dances (ysitanssit) school dance photography in Finland — Birdly" },
+    { name: "Celebration", url: "https://birdly31.pixieset.com/mayk30vjuhla/", image: celebration, alt: "MayK 30th celebration photography in Helsinki — party by Birdly" },
+    { name: "Koskelan Kyläjuhlat", url: "https://birdly3.pixieset.com/koskelankylajuhlat2026/", image: koskela, alt: "Koskelan Kyläjuhlat 2026 village festival photography in Helsinki — Birdly" },
+    { name: "NSC2026", url: "https://birdly3.pixieset.com/nordicsimracingchampionship2026/", image: nsc, alt: "Nordic Simracing Championship 2026 event photography — Birdly" },
+    { name: "HARPPI2026", url: "https://birdly3.pixieset.com/harppifestarit2026/", image: harppi, alt: "Harppi festival 2026 (Harppifestarit) photography in Finland — Birdly" },
+    { name: "Tero & Inka", url: "https://birdly3.pixieset.com/teroandinkahighup2026/", image: ti, alt: "Tero & Inka portrait photography at High Up 2026 — couple by Birdly" },
+    { name: "High Up 2026", url: "https://birdly3.pixieset.com/highup2026/", image: highup, alt: "High Up 2026 event photography in Helsinki — Birdly" },
+];
+
+const gallerySchema = [
+    {
+        "@type": "CollectionPage",
+        "@id": "https://birdly.lol/client-galleries#webpage",
+        url: "https://birdly.lol/client-galleries",
+        name: "Photo Galleries: Concerts, Dances & Events | Birdly",
+        description:
+            "Browse Birdly's private client photo galleries: Helsinki concerts, school dances (wanhat, ysitanssit), festivals, car meets & celebrations across Finland.",
+        isPartOf: { "@id": "https://birdly.lol/#website" },
+        about: [
+            "Event Photography",
+            "Concert Photography",
+            "School Dance Photography",
+            "Festival Photography",
+            "Car Meet Photography",
+            "Portrait Photography",
+            "Celebration Photography",
+        ],
+        image: {
+            "@type": "ImageObject",
+            url: "https://birdly.lol/og-image.jpg",
+            width: 1200,
+            height: 630,
+        },
+        mainEntity: {
+            "@type": "ItemList",
+            numberOfItems: galleries.length,
+            itemListElement: galleries.map((g, i) => ({
+                "@type": "ListItem",
+                position: i + 1,
+                item: {
+                    "@type": "ImageGallery",
+                    name: g.name,
+                    url: g.url,
+                    about: g.alt,
+                    creator: { "@id": "https://birdly.lol/#organization" },
+                },
+            })),
+        },
+        inLanguage: ["en", "fi"],
+    },
+    {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: "https://birdly.lol/" },
+            {
+                "@type": "ListItem",
+                position: 2,
+                name: "Client Galleries",
+                item: "https://birdly.lol/client-galleries",
+            },
+        ],
+    },
 ];
 ---
 
-<Layout title="Client Galleries | Birdly">
+<Layout
+    title="Photo Galleries: Concerts, Dances & Events | Birdly"
+    description="Browse Birdly's private client photo galleries: Helsinki concerts, school dances (wanhat, ysitanssit), festivals, car meets & celebrations across Finland."
+    schema={gallerySchema}
+>
     <section class="section">
         <div class="container">
             <span class="section-label">02 — Private Access</span>
             <h1>Client Galleries</h1>
 
             <div class="grid-4">
-                {galleries.map((gallery) => (
+                {galleries.map((gallery, i) => (
                         <article class="card">
-                            <img src={gallery.image.src} alt={gallery.name} style="width:100%;aspect-ratio:3/2;object-fit:cover;" />
+                            <Image
+                                src={gallery.image}
+                                alt={gallery.alt}
+                                width={800}
+                                widths={[400, 800]}
+                                sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 270px"
+                                loading={i < 4 ? "eager" : "lazy"}
+                                decoding="async"
+                                style="width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;"
+                            />
                             <h2>{gallery.name}</h2>
-                            <a href={gallery.url} target="_blank" rel="noreferrer">Open Gallery</a>
+                            <a
+                                href={gallery.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={`Open ${gallery.name} client photo gallery — event & portrait photography by Birdly in Helsinki, Finland`}
+                                title={`${gallery.name} — Birdly photography gallery`}
+                            >Open Gallery</a>
                         </article>
                 ))}
             </div>
